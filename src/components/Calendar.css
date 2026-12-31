@@ -1,0 +1,163 @@
+.controls {
+  gap: 5px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.controls h2 {
+  margin-right: 10px;
+  font-size: 24px;
+}
+.controls > button {
+  border: 1px solid #eae6f2;
+  border-radius: 10px;
+}
+.controls .today {
+  padding: 7px 14px;
+  margin-left: 6px;
+}
+.toggle {
+  margin-left: auto;
+  display: flex;
+  background: #f3f1fa;
+  padding: 4px;
+  border-radius: 11px;
+}
+.toggle button {
+  padding: 6px 11px;
+}
+.on {
+  background: white;
+  color: #7554ce;
+  box-shadow: 0 1px 5px #35256220;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid #ebe8f2;
+  gap: 1px;
+  background: #ebe8f2;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.grid strong {
+  background: #f9f8fd;
+  text-align: center;
+  padding: 12px 0;
+  color: #746d89;
+  font-size: 13px;
+}
+.day {
+  min-width: 0;
+  font-weight: 600;
+  gap: 3px;
+}
+.grid .day {
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+  border-radius: 0;
+  background: white;
+  height: 84px;
+  padding: 7px;
+}
+.day b {
+  display: grid;
+  place-items: center;
+  min-width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  font-size: 15px;
+}
+.day.other {
+  color: #bbb6cc;
+}
+.grid .chosen,
+.day:hover {
+  background: #f6f2ff;
+}
+.chosen b {
+  background: #7957d6;
+  color: white;
+}
+.current b {
+  box-shadow: 0 0 0 2px #9971ff;
+}
+em {
+  display: block;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #ebe4ff;
+  color: #6746b8;
+  font: 700 11px "Nunito Sans Variable";
+  border-radius: 6px;
+  padding: 2px 5px;
+}
+em.pink {
+  background: #ffe5ee;
+  color: #b44476;
+}
+em svg {
+  width: 13px;
+  height: 13px;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+.diary {
+  max-height: 490px;
+  overflow: auto;
+}
+.diary button {
+  width: 100%;
+  justify-content: start;
+  gap: 10px;
+  border-bottom: 1px solid #eee;
+}
+.diary svg:last-child {
+  margin-left: auto;
+}
+@media (max-width: 620px) {
+  .controls h2 {
+    font-size: 18px;
+    margin: 0 auto 0 0;
+  }
+  .controls button {
+    padding: 5px;
+  }
+  .controls .today {
+    padding: 5px;
+    margin: 0;
+    font-size: 12px;
+  }
+  .controls {
+    gap: 3px;
+  }
+  .grid .day {
+    align-items: center;
+    height: 58px;
+    padding: 4px 0;
+    gap: 2px;
+  }
+  .grid em {
+    font-size: 0;
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    background: #7957d6;
+  }
+  .grid .pink {
+    background: #ea70a1;
+  }
+  .grid em svg {
+    display: none;
+  }
+  .day b {
+    font-size: 13px;
+    min-width: 24px;
+    height: 24px;
+  }
+  .grid strong {
+    font-size: 11px;
+  }
+}

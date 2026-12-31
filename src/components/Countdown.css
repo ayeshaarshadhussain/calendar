@@ -1,0 +1,85 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  height: 194px;
+  background: #e6ddff;
+}
+.land {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.intro {
+  position: relative;
+  padding: 17px 4%;
+  color: #403572;
+}
+h1 {
+  font: 700 52px "Dancing Script";
+  margin: 0 0 7px;
+}
+.caption {
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+.time {
+  display: flex;
+  gap: 18px;
+  margin-top: 9px;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.time div {
+  position: relative;
+  text-align: center;
+  background: #ffffff82;
+  min-width: 54px;
+  padding: 6px;
+  border-radius: 12px;
+}
+.time div + div:before {
+  content: ":";
+  position: absolute;
+  left: -12px;
+  top: 10px;
+  font-size: 18px;
+}
+small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 3px;
+}
+@media (max-width: 750px) {
+  .land {
+    width: 850px;
+    right: -90px;
+  }
+  .intro {
+    background: linear-gradient(90deg, #e6ddff 5%, transparent 95%);
+    height: 100%;
+  }
+  h1 {
+    font-size: 39px;
+  }
+  .time {
+    gap: 13px;
+    font-size: 19px;
+  }
+  .time div {
+    min-width: 43px;
+  }
+  .time div + div:before {
+    left: -9px;
+  }
+  .hero {
+    height: 165px;
+  }
+  .intro {
+    padding-top: 14px;
+  }
+}

@@ -1,0 +1,199 @@
+.planner {
+  --accent: hsl(var(--h) 52% 36%);
+  --tint: hsl(var(--h) 78% 95%);
+  --paper: hsl(var(--h) 85% 90%);
+  min-height: 100vh;
+  display: flow-root;
+  background: linear-gradient(
+    140deg,
+    var(--wash, #ffffff) 0%,
+    var(--tint) 65%,
+    #fff
+  );
+  transition: background 0.6s;
+}
+.planner[data-sky="clear"] {
+  --wash: #fff4ce;
+  --sky: #91d6ff;
+}
+.planner[data-sky="cloud"] {
+  --wash: #dce9f7;
+  --sky: #b7cde2;
+}
+.planner[data-sky="fog"] {
+  --wash: #dadfe6;
+  --sky: #ccd3dc;
+}
+.planner[data-sky="rain"] {
+  --wash: #a2b8d1;
+  --sky: #778ba9;
+}
+.planner[data-sky="snow"] {
+  --wash: #dceeff;
+  --sky: #b5cef8;
+}
+.planner[data-sky="storm"] {
+  --wash: #9499b8;
+  --sky: #535b85;
+}
+.planner.night {
+  --sky: #222853;
+  --wash: #63658b;
+}
+.planner .active,
+.planner .music,
+.planner .add,
+.planner .work,
+.planner .weather > button,
+.planner .grid .chosen,
+.planner em:not(.pink) {
+  background: var(--tint);
+  color: var(--accent);
+}
+.planner .chosen b,
+.planner .primary {
+  background: var(--accent);
+}
+.planner .logo ellipse {
+  fill: var(--accent);
+}
+.planner .row > svg,
+.planner .on,
+.planner .reading svg,
+.planner h2,
+.planner .intro {
+  color: var(--accent);
+}
+.planner .hero {
+  background: var(--paper);
+}
+.planner .intro {
+  height: 100%;
+  background: linear-gradient(90deg, var(--paper), transparent 63%);
+}
+.seasonTag,
+.previewWish {
+  position: absolute;
+  right: 18px;
+  top: 15px;
+  color: var(--accent);
+  background: #fffffff2;
+  border-radius: 22px;
+  padding: 9px 15px;
+  box-shadow: 0 3px 14px #18182f15;
+}
+.previewWish {
+  top: auto;
+  bottom: 13px;
+  font-size: 12px;
+}
+.palette {
+  width: min(560px, 96%);
+  padding: 18px;
+}
+.palette > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.palette > div button {
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  background: hsl(var(--h) 76% 94%);
+  color: hsl(var(--h) 56% 32%);
+}
+.palette strong {
+  font-size: 14px;
+}
+.celebrate {
+  background: linear-gradient(140deg, #fcf3cf, #fff 43%, #ece0ff);
+  text-align: center;
+  color: #493477;
+  overflow: hidden;
+  padding: 36px 20px;
+}
+.celebrate .primary {
+  margin: auto;
+}
+.celebrate svg:not(.land) {
+  height: 46px;
+  width: 46px;
+  color: #e99931;
+}
+.celebrate i,
+.drops i {
+  position: absolute;
+  top: -15px;
+  width: 6px;
+  height: 12px;
+  animation: drift 4s linear infinite;
+  pointer-events: none;
+}
+.drops {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.drops i {
+  background: white;
+  opacity: 0.66;
+  width: 1.5px;
+  animation-duration: 1.3s;
+}
+[data-sky="snow"] .drops i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation-duration: 6s;
+}
+[data-sky="fog"] .drops {
+  background: linear-gradient(transparent, #fffe);
+}
+@keyframes drift {
+  to {
+    transform: translate(-35px, 440px) rotate(12deg);
+  }
+}
+@media (max-width: 750px) {
+  .planner .intro {
+    background: linear-gradient(90deg, var(--paper) 20%, transparent);
+  }
+  .seasonTag,
+  .previewWish {
+    font-size: 11px;
+    gap: 4px;
+    padding: 6px 8px;
+    right: 9px;
+  }
+  .seasonTag svg:last-child {
+    display: none;
+  }
+  .previewWish {
+    bottom: 5px;
+  }
+  .planner .hero {
+    height: 190px;
+  }
+  .planner .intro h1 {
+    font-size: 32px;
+    margin-top: 26px;
+  }
+  .seasonTag {
+    top: 6px;
+  }
+  .planner .time {
+    margin-top: 5px;
+  }
+  .palette > div button {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .celebrate i,
+  .drops i {
+    animation: none;
+  }
+}

@@ -1,0 +1,48 @@
+.papers {
+  display: grid;
+  gap: 20px;
+  margin-top: 23px;
+  max-height: 325px;
+  overflow: auto;
+  padding: 9px 4px;
+}
+.full {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  max-height: none;
+}
+.paper {
+  background: #fff0ae;
+  display: block;
+  position: relative;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  padding: 20px;
+  min-height: 112px;
+  border-radius: 5px 5px 20px 5px;
+  font: 700 24px "Dancing Script";
+  color: #493f40;
+  box-shadow: 0 4px 5px #5041370c;
+  transform: rotate(-1deg);
+}
+.paper:nth-child(even) {
+  transform: rotate(1deg);
+}
+.paper:before {
+  content: "";
+  position: absolute;
+  background: #ead7b890;
+  width: 75px;
+  height: 19px;
+  top: -8px;
+  left: calc(50% - 38px);
+  transform: rotate(4deg);
+}
+.paper svg {
+  float: right;
+  width: 15px;
+  opacity: 0.6;
+}
+.paper:hover {
+  filter: brightness(0.98);
+}
